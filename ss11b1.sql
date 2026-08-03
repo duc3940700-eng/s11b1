@@ -21,14 +21,11 @@ after update on Products for each row
 begin
     insert into InventoryChanges
         (productID, oldQuantity, newQuantity, changeDate)
-    select
-        d.productID,
-        d.quantity,
-        i.quantity,
-		getdate()
-    from deleted d
-	join inserted i
-        on d.productID = i.productID
-    where d.quantity <> i.quantity;
+    VALUES
+        (OLD.productID,
+         OLD.quantity,
+         NEW.quantity,
+         NOW());
 end //
 DELIMITER ;
+drop trigger afterproductupgrade 
